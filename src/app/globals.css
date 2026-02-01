@@ -165,6 +165,15 @@
   --shadow-2xl: var(--shadow-2xl);
 }
 
+.no-scrollbar {
+  scrollbar-width: none; /* Firefox */
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none; /* Chrome, Safari */
+}
+
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
