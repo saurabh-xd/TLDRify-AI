@@ -1,43 +1,30 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
-// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
-
 generator client {
   provider = "prisma-client-js"
-  
 }
-
-
-
 
 datasource db {
   provider = "postgresql"
 }
 
 model user {
-  id        String      @id 
-  name  String?
-  email     String   @unique
-   emailVerified Boolean   @default(false)
-    image         String?
-  password  String?
-  createdAt DateTime @default(now())
-  updatedAt     DateTime  @updatedAt @default(now())
-   sessions      Session[]
+  id            String    @id
+  email         String    @unique
+  password      String?
+  createdAt     DateTime  @default(now())
+  emailVerified Boolean   @default(false)
+  image         String?
+  updatedAt     DateTime  @default(now()) @updatedAt
+  name          String?
   accounts      Account[]
+  sessions      Session[]
 
- 
   @@map("user")
 }
-
-
 
 model Session {
   id        String   @id
   expiresAt DateTime
-  token     String
+  token     String   @unique
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
   ipAddress String?
@@ -45,7 +32,6 @@ model Session {
   userId    String
   user      user     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  @@unique([token])
   @@index([userId])
   @@map("session")
 }
@@ -55,7 +41,6 @@ model Account {
   accountId             String
   providerId            String
   userId                String
-  user                  user      @relation(fields: [userId], references: [id], onDelete: Cascade)
   accessToken           String?
   refreshToken          String?
   idToken               String?
@@ -65,6 +50,7 @@ model Account {
   password              String?
   createdAt             DateTime  @default(now())
   updatedAt             DateTime  @updatedAt
+  user                  user      @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId])
   @@map("account")

@@ -52,7 +52,7 @@ export default function Home() {
         {/* Header Section */}
         <div className="space-y-2 text-center">
           <h1 className="text-4xl font-extrabold tracking-tight text-zinc-800 dark:text-zinc-100">
-            TLDRify<span className="text-zinc-400">.ai</span>
+            TLDRify
           </h1>
           <p className="text-zinc-500 dark:text-zinc-400">
             Fix grammar or summarize text in seconds.
@@ -82,7 +82,7 @@ export default function Home() {
         </div>
 
         {/* Action Bar */}
-        <div className="flex items-center justify-between ">
+        <div className=" flex items-center justify-between ">
           <span className="text-xs font-medium text-zinc-400">
             {input.length > 0 ? `${input.length} chars` : "Ready"}
           </span>
