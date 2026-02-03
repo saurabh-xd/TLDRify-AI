@@ -10,7 +10,7 @@ import { Controller, useForm } from "react-hook-form"
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import { InputGroup, InputGroupAddon, InputGroupText, InputGroupTextarea } from "@/components/ui/input-group";
+
 import { Button } from "@/components/ui/button";
 import { Loader2 } from "lucide-react";
 import Link from "next/link";
@@ -91,7 +91,7 @@ try {
                   </FieldLabel>
                   <Input
                     {...field}
-                    id="form-rhf-demo-title"
+                    id="username"
                     aria-invalid={fieldState.invalid}
                     placeholder="John Doe"
                     autoComplete="off"
@@ -112,7 +112,7 @@ try {
                   </FieldLabel>
                   <Input
                     {...field}
-                    id="form-rhf-demo-title"
+                    id="email"
                     aria-invalid={fieldState.invalid}
                     placeholder="m@example.com"
                     autoComplete="off"
@@ -133,9 +133,10 @@ try {
                   </FieldLabel>
                   <Input
                     {...field}
-                    id="form-rhf-demo-title"
+                    id="password"
+                    type="password"
                     aria-invalid={fieldState.invalid}
-                    placeholder="••••••••"
+                    placeholder="Password"
                     autoComplete="off"
                   />
                   {fieldState.invalid && (
