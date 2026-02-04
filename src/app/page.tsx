@@ -1,18 +1,32 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-
+import { useGuestUsage } from "@/hooks/useGuestUsage"
 import { FileText, Copy, Check, RotateCcw, WandSparkles } from "lucide-react";
+import { useSession } from "@/lib/auth-client";
+import { useRouter } from "next/navigation";
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 
 export default function Home() {
   const [input, setInput] = useState("");
   const [output, setOutput] = useState("");
   const [loading, setLoading] = useState(false);
   const [copied, setCopied] = useState(false);
+ const [showSignup, setShowSignup] = useState(false);
+  const { usageCount, isLimitReached, resetUsage, incrementUsage } = useGuestUsage();
+    const { data: session,  } = useSession();
+
+    const router = useRouter();
 
   async function handleAction(mode: "fix" | "tldr") {
+
+    if(!session?.user && isLimitReached){
+         setShowSignup(true)
+         return
+    }
+
     if (!input.trim()) return;
 
     setLoading(true);
@@ -27,12 +41,23 @@ export default function Home() {
 
       const data = await res.json();
       setOutput(data.output || "No response");
+
+      if(!session?.user){
+        incrementUsage();
+      }
+
     } catch (err) {
       setOutput("Something went wrong. Please try again.");
     } finally {
       setLoading(false);
     }
   }
+
+  useEffect(() => {
+  if (session?.user) {
+    resetUsage();
+  }
+}, [session, resetUsage]);
 
   const handleCopy = () => {
     if (!output) return;
@@ -47,7 +72,12 @@ export default function Home() {
   };
 
   return (
+
+    
     <main className="flex min-h-[90vh]  items-center justify-center ">
+
+
+
       <div className="w-full max-w-3xl space-y-8">
         {/* Header Section */}
         <div className="space-y-2 text-center">
@@ -143,6 +173,43 @@ export default function Home() {
           </div>
         )}
       </div>
+
+   
+  
+
+
+   <Dialog open={showSignup} onOpenChange={setShowSignup}>
+    <DialogContent >
+      
+   
+        
+        <DialogHeader>
+          <DialogTitle className="text-center text-xl font-bold ">
+            Free limit reached
+          </DialogTitle>
+          <DialogDescription className="text-center ">
+            You've used your free guest usage. <br />
+            Create a free account to continue using TLDRify.
+          </DialogDescription>
+        </DialogHeader>
+      
+
+    
+        <Button 
+          onClick={() => router.push("/sign-up")}
+          className="w-full bg-zinc-900 font-semibold text-white hover:bg-zinc-800 dark:bg-zinc-50 dark:text-zinc-900 cursor-pointer rounded-md"
+        >
+          Create free account
+        </Button>
+       
+      
+
+    </DialogContent>
+  </Dialog>
+
+
+
+
     </main>
   );
 }
