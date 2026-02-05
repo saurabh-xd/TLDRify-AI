@@ -12,7 +12,7 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 export default function Home() {
   const [input, setInput] = useState("");
   const [output, setOutput] = useState("");
-  const [loading, setLoading] = useState(false);
+  const [loadingMode, setLoadingmode] = useState<null | "fix" | "tldr">(null);
   const [copied, setCopied] = useState(false);
  const [showSignup, setShowSignup] = useState(false);
   const { usageCount, isLimitReached, resetUsage, incrementUsage } = useGuestUsage();
@@ -29,7 +29,7 @@ export default function Home() {
 
     if (!input.trim()) return;
 
-    setLoading(true);
+    setLoadingmode(mode);
     setOutput(""); // Clear previous output to show fresh state
 
     try {
@@ -49,7 +49,7 @@ export default function Home() {
     } catch (err) {
       setOutput("Something went wrong. Please try again.");
     } finally {
-      setLoading(false);
+      setLoadingmode(null);
     }
   }
 
@@ -78,9 +78,9 @@ export default function Home() {
 
 
 
-      <div className="w-full max-w-3xl space-y-8">
+      <div className="w-full max-w-3xl space-y-3">
         {/* Header Section */}
-        <div className="space-y-2 text-center">
+        <div className="space-y-2 text-center ">
           <h1 className="text-4xl font-extrabold tracking-tight text-zinc-800 dark:text-zinc-100">
             TLDRify
           </h1>
@@ -91,16 +91,16 @@ export default function Home() {
 
         {/* Input Card */}
 
-        <div className="relative">
+        <div className="relative mt-5">
           <Textarea
             placeholder="Paste your text here to get started..."
             className="min-h-[160px]  max-h-[200px]     no-scrollbar focus-visible:ring-offset-0 focus-visible:border-input w-full  resize-none rounded-sm  p-6  focus-visible:ring-0 "
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            disabled={loading}
+           
           />
           {/* Clear Button (only shows if input exists) */}
-          {input && !loading && (
+          {input && !loadingMode && (
             <button
               onClick={handleClear}
               className="absolute right-4 top-4 cursor-pointer"
@@ -121,20 +121,30 @@ export default function Home() {
               variant="secondary"
               size="sm"
               onClick={() => handleAction("fix")}
-              disabled={loading || !input}
+              disabled={loadingMode === "fix" || !input}
               className="cursor-pointer rounded-sm "
             >
-              <WandSparkles className="mr-1 h-4 w-4" />
+
+{loadingMode === "fix" ? (
+  <span className="animate-pulse">Fixing...</span>
+) : (
+
+<>
+   <WandSparkles className="mr-1 h-4 w-4" />
               Fix Grammar
+              </>
+)}
+
+             
             </Button>
             <Button
               size="sm"
               onClick={() => handleAction("tldr")}
-              disabled={loading || !input}
+              disabled={loadingMode === "tldr" || !input}
               className="cursor-pointer rounded-sm "
             >
-              {loading ?
-                <span className="animate-pulse">Processing...</span>
+              {loadingMode === "tldr" ?
+                <span className="animate-pulse">Summarizing...</span>
               : <>
                   <FileText className="mr-1 h-4 w-4" />
                   Summarize
