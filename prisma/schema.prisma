@@ -17,6 +17,7 @@ model user {
   name          String?
   accounts      Account[]
   sessions      Session[]
+  histories     History[] // Add this line for the relation
 
   @@map("user")
 }
@@ -66,4 +67,19 @@ model Verification {
 
   @@index([identifier])
   @@map("verification")
+}
+
+model History{
+
+id    String @id @default(cuid())
+input String
+output String
+ mode      String   // "fix" | "tldr"
+createdAt DateTime @default(now())
+
+userId String
+user user @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+@@index([userId])
+  @@map("history")
 }

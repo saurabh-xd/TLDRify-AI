@@ -1,5 +1,8 @@
 import { generateText } from "ai";
 import { groq } from "@ai-sdk/groq";
+import { auth } from "@/lib/auth";
+import prisma from "@/lib/prisma";
+import { headers } from "next/headers";
 
 export async function POST(req: Request) {
   try {
@@ -11,6 +14,10 @@ export async function POST(req: Request) {
         { status: 400 }
       );
     }
+
+    const session = await auth.api.getSession({
+      headers: await headers(),
+    });
 
     let prompt = "";
 
@@ -41,6 +48,17 @@ ${text}
       prompt,
       temperature: 0.3,
     });
+
+    if(session?.user){
+      await prisma.history.create({
+        data: {
+          input: text,
+          output: result.text,
+          mode,
+          userId: session.user.id
+        }
+      })
+    }
 
     return Response.json({ output: result.text });
 
