@@ -56,6 +56,13 @@ function ThemeTogglerButton({
   ...props
 }: ThemeTogglerButtonProps) {
   const { theme, resolvedTheme, setTheme } = useTheme();
+ const [mounted, setMounted] = React.useState(false);
+
+   React.useEffect(() => {
+    setMounted(true);
+  }, []);
+
+    if (!mounted) return null;
 
   return (
     <ThemeTogglerPrimitive

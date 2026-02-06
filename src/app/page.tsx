@@ -74,17 +74,17 @@ export default function Home() {
   return (
 
     
-    <main className="flex min-h-[90vh]  items-center justify-center ">
+    <main className="flex min-h-[76vh] pt-30  justify-center ">
 
 
 
-      <div className="w-full max-w-3xl space-y-3">
+      <div className="w-full max-w-3xl space-y-3 mx-3 md:mx-0">
         {/* Header Section */}
         <div className="space-y-2 text-center ">
-          <h1 className="text-4xl font-extrabold tracking-tight text-zinc-800 dark:text-zinc-100">
+          <h1 className="md:text-4xl text-3xl font-extrabold tracking-tight text-zinc-800 dark:text-zinc-100">
             TLDRify
           </h1>
-          <p className="text-zinc-500 dark:text-zinc-400">
+          <p className="text-zinc-500 dark:text-zinc-400 text-sm md:text-base">
             Fix grammar or summarize text in seconds.
           </p>
         </div>
@@ -94,7 +94,7 @@ export default function Home() {
         <div className="relative mt-5">
           <Textarea
             placeholder="Paste your text here to get started..."
-            className="min-h-[160px]  max-h-[200px]     no-scrollbar focus-visible:ring-offset-0 focus-visible:border-input w-full  resize-none rounded-sm  p-6  focus-visible:ring-0 "
+            className="md:min-h-[160px]  md:max-h-[200px]  min-h-35 max-h-45   no-scrollbar focus-visible:ring-offset-0 focus-visible:border-input w-full  resize-none rounded-sm  p-6  focus-visible:ring-0 "
             value={input}
             onChange={(e) => setInput(e.target.value)}
            
@@ -121,7 +121,7 @@ export default function Home() {
               variant="secondary"
               size="sm"
               onClick={() => handleAction("fix")}
-              disabled={loadingMode === "fix" || !input}
+              disabled={loadingMode !== null || !input}
               className="cursor-pointer rounded-sm "
             >
 
@@ -140,7 +140,7 @@ export default function Home() {
             <Button
               size="sm"
               onClick={() => handleAction("tldr")}
-              disabled={loadingMode === "tldr" || !input}
+              disabled={loadingMode !== null || !input}
               className="cursor-pointer rounded-sm "
             >
               {loadingMode === "tldr" ?

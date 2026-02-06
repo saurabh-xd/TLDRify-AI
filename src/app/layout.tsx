@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
+import { ThemeProvider } from "next-themes";
+import Footer from "@/components/layout/Footer";
 
 const jetbrainsMono = JetBrains_Mono({subsets:['latin'],variable:'--font-sans'});
 
@@ -26,14 +28,23 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={jetbrainsMono.variable}>
+    <html lang="en" className={jetbrainsMono.variable}  suppressHydrationWarning >
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased bg-background h-[100vdh]`}
       >
 
+ <ThemeProvider
+          attribute="class"
+          defaultTheme="system"
+          enableSystem
+          disableTransitionOnChange
+        >
 <Navbar/>
 
+
         {children}
+        <Footer/>
+        </ThemeProvider>
       </body>
     </html>
   );
