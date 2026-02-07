@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-export const MAX_FREE_USES = 1;
+export const MAX_FREE_USES = 2;
 const STORAGE_KEY = "tldrify_guest_usage_v1";  //
 
 export const useGuestUsage = () => {

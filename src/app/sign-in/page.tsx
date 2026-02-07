@@ -55,7 +55,7 @@ try {
         toast.success("Success", {
             description: "signin successfully"
         });
-        router.push("/dashboard");
+        router.push("/");
       }
 } catch (error:unknown) {
   

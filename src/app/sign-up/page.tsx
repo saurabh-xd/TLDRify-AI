@@ -61,7 +61,7 @@ try {
         toast.success("Success", {
             description: "Account created successfully"
         });
-        router.push("/dashboard");
+        router.push("/");
       }
 } catch (err:unknown) {
       toast.error("Something went wrong");
