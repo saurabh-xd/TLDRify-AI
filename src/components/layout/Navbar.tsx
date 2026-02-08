@@ -4,20 +4,27 @@ import { ThemeTogglerButton } from "../animate-ui/components/buttons/theme-toggl
 import { Button } from "../ui/button";
 import { useRouter } from "next/navigation";
 import { ArrowRight, User } from "lucide-react";
+import Link from "next/link";
+import { Space_Grotesk } from "next/font/google";
+
+const spaceGrotesk = Space_Grotesk({ 
+  subsets: ["latin"], 
+  weight: ["500", "700"] 
+});
 
 export default function Navbar() {
   const { data: session, isPending } = useSession();
   const router = useRouter();
   return (
-    <div className="w-full py-4 px-4 flex items-center justify-between">
-      <div onClick={() => router.push("/")} className="cursor-pointer">
-        <h2 className="font-bold">TLDRify AI</h2>
-      </div>
+    <div className="w-full py-4 px-4 flex items-center justify-between ">
+      <Link href="/" className="cursor-pointer">
+        <h2 className={` ${spaceGrotesk.className} font-bold tracking-tight`}>TLDRify AI</h2>
+      </Link>
 
-      <div className="flex items-center gap-5">
+      <div className="flex items-center gap-4">
         <ThemeTogglerButton
           className="rounded-full cursor-pointer"
-          variant={"ghost"}
+          variant={"secondary"}
           direction="ttb"
           modes={["light", "dark"]}
         />
