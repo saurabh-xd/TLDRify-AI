@@ -17,6 +17,8 @@ export default function Home() {
  const [showSignup, setShowSignup] = useState(false);
   const { usageCount, isLimitReached, resetUsage, incrementUsage } = useGuestUsage();
     const { data: session,  } = useSession();
+    const [typedOutput, setTypedOutput] = useState("");
+
 
     const router = useRouter();
 
@@ -70,6 +72,25 @@ export default function Home() {
     setInput("");
     setOutput("");
   };
+
+  useEffect(() => {
+  if (!output) return;
+
+  setTypedOutput("");
+  let index = 0;
+
+  const interval = setInterval(() => {
+    setTypedOutput((prev) => prev + output[index]);
+    index++;
+
+    if (index >= output.length) {
+      clearInterval(interval);
+    }
+  }, 20); // typing speed (ms)
+
+  return () => clearInterval(interval);
+}, [output]);
+
 
   return (
 
@@ -177,7 +198,7 @@ export default function Home() {
             <Textarea
             className="min-h-[160px]  max-h-[180px]  border-dashed  text-zinc-800 dark:text-zinc-200  dark:bg-zinc-900  no-scrollbar focus-visible:ring-offset-0 focus-visible:border-input w-full  resize-none   p-6  focus-visible:ring-0"
             readOnly
-            value={output}
+            value={typedOutput}
           />
 
           </div>
