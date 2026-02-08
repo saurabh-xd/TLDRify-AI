@@ -30,7 +30,7 @@ export default function OutputCard({handleCopy,copied,typedOutput}: OutputCardPr
            
 
             <Textarea
-            className="min-h-[160px]  max-h-[180px]  border-dashed  text-zinc-800 dark:text-zinc-200  dark:bg-zinc-900  no-scrollbar focus-visible:ring-offset-0 focus-visible:border-input w-full  resize-none   p-6  focus-visible:ring-0"
+            className="min-h-[40px]  max-h-[320px]  border-dashed  text-zinc-800 dark:text-zinc-200  dark:bg-zinc-900  no-scrollbar focus-visible:ring-offset-0 focus-visible:border-input w-full  resize-none   p-6  focus-visible:ring-0"
             readOnly
             value={typedOutput}
           />
