@@ -73,7 +73,7 @@ try {
   return (
     <main className="min-h-[90vh] flex items-center justify-center">
    
-      <Card className="w-full max-w-md rounded-sm bg-card/60">
+      <Card className="w-full max-w-md rounded-sm bg-card/60 mx-4">
       <CardHeader>
         <CardTitle className="text-2xl text-center">Sign Up</CardTitle>
        

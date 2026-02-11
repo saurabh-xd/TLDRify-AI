@@ -18,14 +18,14 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://saurabh-garkoti.vercel.app"),
+  metadataBase: new URL("https://tldrify.vercel.app"),
 
   title: "TLDRify",
   description: "Fix grammar or summarize text in seconds.",
   openGraph: {
     title: "TLDRify",
     description: "Fix grammar or summarize text in seconds.",
-    url: "https://saurabh-garkoti.vercel.app/",
+    url: "https://tldrify.vercel.app",
     siteName: "TLDRify ",
     images: [
       {
