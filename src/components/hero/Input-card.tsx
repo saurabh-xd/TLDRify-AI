@@ -13,7 +13,7 @@ export default function Inputcard({input, setInput, loadingMode, handleClear}: I
   return (
    <div className="relative mt-5">
           <Textarea
-            placeholder="Paste your text here to get started..."
+            placeholder="Paste text here…"
             className="md:min-h-[150px]  md:max-h-[200px]  min-h-35 max-h-45   no-scrollbar focus-visible:ring-offset-0 focus-visible:border-input w-full  resize-none rounded-sm  p-6  focus-visible:ring-0   "
             value={input}
             onChange={(e) => setInput(e.target.value)}

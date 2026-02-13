@@ -23,66 +23,33 @@ export async function POST(req: Request) {
 
     if (mode === "fix") {
       prompt = `
-You are a professional English editor.
+You are a precise English editor.
 
-[CRITICAL RULES]
-- DO NOT change the original meaning
-- DO NOT add new information
-- DO NOT explain your changes
-- DO NOT add commentary
+Correct grammar, spelling, and punctuation.
+Improve clarity only when necessary.
+Do not change the meaning.
+Do not add or remove information.
+Do not explain anything.
 
-[EDITING GUIDELINES]
-- Correct grammar, spelling, and punctuation
-- Improve clarity only if necessary
-- Preserve original tone and structure
-- If no corrections are needed, RETURN THE ORIGINAL TEXT UNCHANGED
+If the text is already correct, return it unchanged.
 
-[OUTPUT REQUIREMENTS]
-- Output ONLY the final text
-- Preserve paragraph breaks
-- No markdown, no quotes
-
-[INPUT TEXT]
+Text:
 ${text}
-
-[FINAL CHECK]
-If the text is already correct, output it exactly as received.
-
-
 `;
+
     }
 
     if (mode === "tldr") {
       prompt = `
-You are a professional summarization engine.
+Summarize the text into 3 to 5 concise bullet points.
+Keep only the key ideas.
+Do not add opinions or new information.
+Do not explain the summary.
 
-[CRITICAL RULES]
-- DO NOT add opinions, advice, or interpretation
-- DO NOT introduce information not present in the text
-- DO NOT explain the summary
-- DO NOT use emojis, markdown, or decorative formatting
-
-[SUMMARIZATION PROCESS]
-- Identify the core ideas only
-- Remove examples, filler, and repetition
-- Compress the content aggressively without losing meaning
-
-[OUTPUT FORMAT]
-- 3 to 5 bullet points
-- Each bullet must be a single clear sentence
-- Use plain text bullets (hyphen or dot)
-- Keep the summary concise and readable
-
-[INPUT TEXT]
+Text:
 ${text}
-
-[FINAL CHECK]
-Before outputting, ensure:
-- Every bullet maps directly to the original text
-- No new ideas were added
-- Output contains ONLY the bullet points
-
 `;
+
     }
 
     const result = await generateText({

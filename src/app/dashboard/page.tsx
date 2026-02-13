@@ -29,7 +29,7 @@ const router = useRouter();
       <p>Email: {user.email}</p>
       <Button
         onClick={() => signOut()}
-        className="w-full  font-medium rounded-md px-4 py-2 "
+        className="w-full  font-medium rounded-md px-4 py-2 cursor-pointer"
       >
         Sign Out
       </Button>
