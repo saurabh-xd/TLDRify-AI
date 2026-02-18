@@ -1,5 +1,4 @@
 import { FileText, WandSparkles } from 'lucide-react'
-import React from 'react'
 import { Button } from '../ui/button'
 
 type ActionMode = "fix" | "tldr";

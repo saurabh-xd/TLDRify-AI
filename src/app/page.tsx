@@ -32,7 +32,7 @@ export default function Home() {
     if (!input.trim()) return;
 
     setLoadingmode(mode);
-    setOutput(""); // Clear previous output to show fresh state
+    setOutput(""); 
 
     try {
       const res = await fetch("/api/ai", {

@@ -19,7 +19,7 @@ export default function Inputcard({input, setInput, loadingMode, handleClear}: I
             onChange={(e) => setInput(e.target.value)}
            
           />
-          {/* Clear Button (only shows if input exists) */}
+  
           {input && !loadingMode && (
             <button
               onClick={handleClear}
