@@ -11,6 +11,7 @@ import Inputcard from "@/components/hero/Input-card";
 import ActionBar from "@/components/hero/ActionBar";
 import OutputCard from "@/components/hero/Output-Card";
 import SignupDialog from "@/components/hero/Signup-dialog";
+import { BackgroundRippleEffect } from "@/components/ui/background-ripple-effect";
 
 export default function Home() {
   const [input, setInput] = useState("");
@@ -91,8 +92,9 @@ export default function Home() {
   }, [output]);
 
   return (
-    <main className="flex min-h-[76vh] pt-30  justify-center ">
-      <div className="w-full max-w-3xl space-y-3 mx-3 md:mx-0">
+    <main className="relative flex min-h-screen pt-30 justify-center overflow-hidden">
+      <BackgroundRippleEffect interactive={false} rows={12} cols={32} cellSize={60} />
+      <div className="relative z-10 w-full max-w-3xl space-y-3 mx-3 md:mx-0">
         <Header />
 
         <Inputcard
