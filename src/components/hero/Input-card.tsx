@@ -14,7 +14,7 @@ export default function Inputcard({input, setInput, loadingMode, handleClear}: I
    <div className="relative mt-5">
           <Textarea
             placeholder="Paste text here…"
-            className="md:min-h-[150px]  md:max-h-[200px]  min-h-35 max-h-45   no-scrollbar focus-visible:ring-offset-0 focus-visible:border-input w-full  resize-none rounded-sm  p-6  focus-visible:ring-0   "
+            className="md:min-h-[150px] md:max-h-[200px] min-h-35 max-h-45 no-scrollbar focus-visible:ring-offset-0 w-full resize-none rounded-lg p-6 focus-visible:ring-0 bg-background/80 backdrop-blur-sm border border-border/60 shadow-sm"
             value={input}
             onChange={(e) => setInput(e.target.value)}
            
