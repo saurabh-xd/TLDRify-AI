@@ -4,6 +4,7 @@ import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import { ThemeProvider } from "next-themes";
 import Footer from "@/components/layout/Footer";
+import { BackgroundRippleEffect } from "@/components/ui/background-ripple-effect";
 
 const jetbrainsMono = JetBrains_Mono({subsets:['latin'],variable:'--font-sans'});
 
@@ -54,7 +55,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={jetbrainsMono.variable}  suppressHydrationWarning >
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-background h-[100vdh]`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-background no-scrollbar`}
       >
 
  <ThemeProvider
@@ -63,11 +64,14 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-<Navbar/>
-
-
-        {children}
-        <Footer/>
+        <BackgroundRippleEffect interactive={false} rows={12} cols={32} cellSize={60} />
+         <div className="relative z-10 flex flex-col min-h-screen">
+           <Navbar/>
+           <div className="flex-grow">
+             {children}
+           </div>
+           <Footer/>
+         </div>
         </ThemeProvider>
       </body>
     </html>

@@ -19,7 +19,7 @@ export default function OutputCard({handleCopy,copied,typedOutput}: OutputCardPr
                 variant="ghost"
                 size="icon"
                 onClick={handleCopy}
-                className="h-8 w-8 text-zinc-400  cursor-pointer"
+                className="h-8 w-8 text-zinc-400  cursor-pointer focus-visible:ring-0 focus-visible:ring-offset-0"
               >
                 {copied ?
                   <Check className="h-4 w-4 text-zinc-400" />
@@ -29,7 +29,7 @@ export default function OutputCard({handleCopy,copied,typedOutput}: OutputCardPr
            
 
             <Textarea
-            className="min-h-[40px]  max-h-[320px]  border-dashed  text-zinc-800 dark:text-zinc-200 bg-zinc-100 dark:bg-zinc-900  no-scrollbar focus-visible:ring-offset-0 focus-visible:border-input w-full  resize-none   p-6  focus-visible:ring-0"
+            className="min-h-[40px]  max-h-[320px]  border-dashed  text-zinc-800 dark:text-zinc-200 bg-zinc-100 dark:bg-zinc-900  no-scrollbar focus-visible:ring-offset-0 focus-visible:border-border w-full  resize-none   p-6  focus-visible:ring-0"
             readOnly
             value={typedOutput}
           />
