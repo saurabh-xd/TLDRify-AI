@@ -1,26 +1,22 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 export const MAX_FREE_USES = 2;
-const STORAGE_KEY = "tldrify_guest_usage_v1";  //
 
+/**
+ * Display-only hook — tracks guest usage count for UI feedback.
+ * Actual enforcement lives server-side in /api/ai (IP-based rate limiting).
+ * The client CANNOT bypass the limit by clearing localStorage or cookies.
+ */
 export const useGuestUsage = () => {
   const [usageCount, setUsageCount] = useState(0);
 
-  useEffect(() => {
-    const stored = localStorage.getItem(STORAGE_KEY);
-    setUsageCount(stored ? Number(stored) : 0);
-  }, []);
-
+  /** Call this after a successful (non-429) API response for a guest. */
   const incrementUsage = () => {
-    setUsageCount(prev => {
-      const next = prev + 1;
-      localStorage.setItem(STORAGE_KEY, String(next));
-      return next;
-    });
+    setUsageCount((prev) => Math.min(prev + 1, MAX_FREE_USES));
   };
 
+  /** Reset display counter (e.g. when user signs in). */
   const resetUsage = () => {
-    localStorage.removeItem(STORAGE_KEY);
     setUsageCount(0);
   };
 

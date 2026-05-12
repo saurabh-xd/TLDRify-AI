@@ -18,21 +18,15 @@ export default function Home() {
   const [loadingMode, setLoadingmode] = useState<null | "fix" | "tldr">(null);
   const [copied, setCopied] = useState(false);
   const [showSignup, setShowSignup] = useState(false);
-  const { isLimitReached, resetUsage, incrementUsage } =
-    useGuestUsage();
+  const { resetUsage, incrementUsage } = useGuestUsage();
   const { data: session } = useSession();
   const [typedOutput, setTypedOutput] = useState("");
 
   async function handleAction(mode: "fix" | "tldr") {
-    if (!session?.user && isLimitReached) {
-      setShowSignup(true);
-      return;
-    }
-
     if (!input.trim()) return;
 
     setLoadingmode(mode);
-    setOutput(""); 
+    setOutput("");
 
     try {
       const res = await fetch("/api/ai", {
@@ -41,11 +35,17 @@ export default function Home() {
         body: JSON.stringify({ text: input, mode }),
       });
 
+      // Server-side guest limit reached — show signup prompt
+      if (res.status === 429) {
+        setShowSignup(true);
+        return;
+      }
+
       const data = await res.json();
       setOutput(typeof data.output === "string" ? data.output : "No response");
 
       if (!session?.user) {
-        incrementUsage();
+        incrementUsage(); // update display counter only
       }
     } catch {
       setOutput("Something went wrong. Please try again.");
