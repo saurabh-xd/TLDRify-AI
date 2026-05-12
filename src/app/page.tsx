@@ -18,7 +18,7 @@ export default function Home() {
   const [loadingMode, setLoadingmode] = useState<null | "fix" | "tldr">(null);
   const [copied, setCopied] = useState(false);
   const [showSignup, setShowSignup] = useState(false);
-  const { usageCount, isLimitReached, resetUsage, incrementUsage } =
+  const { isLimitReached, resetUsage, incrementUsage } =
     useGuestUsage();
   const { data: session } = useSession();
   const [typedOutput, setTypedOutput] = useState("");
@@ -42,12 +42,12 @@ export default function Home() {
       });
 
       const data = await res.json();
-      setOutput(data.output || "No response");
+      setOutput(typeof data.output === "string" ? data.output : "No response");
 
       if (!session?.user) {
         incrementUsage();
       }
-    } catch (err) {
+    } catch {
       setOutput("Something went wrong. Please try again.");
     } finally {
       setLoadingmode(null);
@@ -79,12 +79,13 @@ export default function Home() {
     let index = 0;
 
     const interval = setInterval(() => {
-      setTypedOutput((prev) => prev + output[index]);
-      index++;
-
       if (index >= output.length) {
         clearInterval(interval);
+        return;
       }
+
+      setTypedOutput((prev) => prev + output.charAt(index));
+      index++;
     }, 15);
 
     return () => clearInterval(interval);
