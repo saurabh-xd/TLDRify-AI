@@ -7,16 +7,16 @@ import { ArrowRight, User } from "lucide-react";
 import Link from "next/link";
 import { Space_Grotesk } from "next/font/google";
 
-const spaceGrotesk = Space_Grotesk({ 
-  subsets: ["latin"], 
-  weight: ["500", "700"] 
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  weight: ["500", "700"]
 });
 
 export default function Navbar() {
   const { data: session, isPending } = useSession();
   const router = useRouter();
   return (
-    <div className="w-full py-4 px-4 flex items-center justify-between ">
+    <div className="w-full py-4 px-4 flex items-center justify-between bg-transparent">
       <Link href="/" className="cursor-pointer">
         <h2 className={` ${spaceGrotesk.className} font-bold tracking-tight`}>TLDRify AI</h2>
       </Link>

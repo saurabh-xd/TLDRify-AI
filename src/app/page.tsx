@@ -92,8 +92,8 @@ export default function Home() {
   }, [output]);
 
   return (
-    <main className="flex min-h-[76vh] pt-30  justify-center ">
-      <div className="w-full max-w-3xl space-y-3 mx-3 md:mx-0">
+    <main className="relative flex pt-32 justify-center overflow-hidden no-scrollbar">
+      <div className="relative z-10 w-full max-w-3xl space-y-3 mx-3 md:mx-0">
         <Header />
 
         <Inputcard

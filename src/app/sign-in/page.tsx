@@ -81,7 +81,7 @@ toast.error("Something went wrong");
   }
 
   return (
-       <main className="min-h-[90vh] flex items-center justify-center">
+       <main className="flex items-center justify-center pt-20 pb-20">
    
       <Card className="w-full max-w-md rounded-sm bg-card/60 mx-4">
       <CardHeader>

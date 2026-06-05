@@ -23,7 +23,7 @@ export default function ActionBar({input,  loadingMode, handleAction}: ActionBar
               size="sm"
               onClick={() => handleAction("fix")}
               disabled={loadingMode !== null || !input}
-              className="cursor-pointer rounded-sm min-w-[100px]"
+              className="cursor-pointer rounded-sm min-w-[100px] focus-visible:ring-0 focus-visible:ring-offset-0"
             >
 
 {loadingMode === "fix" ? (
@@ -42,7 +42,7 @@ export default function ActionBar({input,  loadingMode, handleAction}: ActionBar
               size="sm"
               onClick={() => handleAction("tldr")}
               disabled={loadingMode !== null || !input}
-              className="cursor-pointer rounded-sm "
+              className="cursor-pointer rounded-sm focus-visible:ring-0 focus-visible:ring-offset-0"
             >
               {loadingMode === "tldr" ?
                 <span className="animate-pulse">Summarizing...</span>
